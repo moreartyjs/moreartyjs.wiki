@@ -6,3 +6,4 @@ Welcome to the **Morearty.js** wiki!
 * How to
   * [Bootstrap the app](Bootstrapping the app)
   * [Author components](Authoring components)
+  * [Serialize application state](Serializing application state)
