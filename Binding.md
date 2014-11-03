@@ -8,7 +8,9 @@
   * [Merging data](#merging-data)
   * [Transactions and chaining](#transactions-and-chaining)
 * [Using sub-bindings](#using-sub-bindings)
+  * [Sub-binding are cached](#sub-bingings-are-cached)
 * [Listening for changes](#listening-for-changes)
+* [Attaching meta information](#attaching-meta-information)
 
 ### Big picture
 
@@ -104,6 +106,16 @@ binding.get('sub.path.key'); // === 'new value'
 
 There's not much to say about sub-bindings, they are easy and intuitive to use.
 
+#### Sub-binding are cached
+
+Yes, sub-bindings are cached. If you already requested sub-binding for a sub-path, then it won't be re-created and existing instance is returned. Literally:
+
+```javascript
+binding.sub('sub.path') === binding.sub('sub.path'); // === true
+```
+
+This is done for performance reasons to minimize objects garbage during render and simplify reasoning.
+
 ### Listening for changes
 
 Bindings support attaching change listeners:
@@ -128,3 +140,25 @@ binding.disableListener(listenerId);
 binding.enableListener(listenerId);
 binding.withDisabledListener(listenerId, someOperationFunction);
 ```
+
+### Attaching meta information
+
+Meta information can be attached to bindings (i.e. state nodes). This allows to store data you don't want to put in the main state, e.g. validation info, history, and so on. Changes in meta state are considered in render phase.
+
+Meta information is represented as a companion binding for a binding. Access it using `meta` method like this:
+
+```javascript
+var metaBinding = binding.meta();
+```
+
+and then use like an ordinal binding. You can even attach metadata to metadata, if you like, or use it in transaction with binding it was produced by:
+
+```javascript
+binding.atomically().
+  set('key', 'value').
+  clear('something').
+  update(metaBinding, 'some metadata', updateFunction).
+  commit();
+```
+
+The area of possibilities meta-bindings provide is still open, expect Morearty to deeper leverage it in the future. Currently, meta-bindings are used to store history in history module.
