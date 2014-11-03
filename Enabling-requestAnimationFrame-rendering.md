@@ -13,3 +13,5 @@ var ctx = Morearty.createContext(
 ```
 
 Note that enabling this feature will produce strange results when using controlled inputs, e.g. focus jumping to the end of the line. To fix that, Morearty provides requestAnimationFrame-friendly wrappers `Morearty.DOM.input`, `Morearty.DOM.textarea`, and `Morearty.DOM.option` like Om [does](https://github.com/swannodette/om/blob/master/src/om/dom.cljs).
+
+If you use these wrappers, it's safe to enable `requestAnimationFrame` rendering. From our experience, it has proved to work well and is recommended. It is the default rendering mode in Om, and may become so in Morearty in the future.
