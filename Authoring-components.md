@@ -34,7 +34,7 @@ var ctx = this.getMoreartyContext();
 // do whatever you want with context
 ```
 
-See dedicated page on [context](Context) for a set o available operations on it.
+See dedicated page on [context](Context) for a set of available operations on it.
 
 #### Getting component's binding
 
