@@ -1,6 +1,4 @@
-Welcome to the Morearty.js wiki!
-
-Wiki contents:
+Welcome to the **Morearty.js** wiki!
 
 * Essential concepts
   * [Binding](Binding)
