@@ -2,8 +2,12 @@
 * [Components API](#components-api)
   * [Getting Morearty context](#getting-morearty-context)
   * [Getting component's binding](#getting-components-binding)
+* [Auto-defined services components provide](#auto-defined-services-components-provide)
+  * [Auto-defined shouldComponentUpdate](#auto-defined-shouldcomponentupdate)
+  * [Default state publication](#default-state-publication)
 * [Custom shouldComponentUpdate](#custom-shouldcomponentupdate)
 * [Multi-binding components and default binding](#multi-binding-components-and-default-binding)
+* [Component skeleton to start with](#component-skeleton-to-start-with)
 
 ### How Morearty is implemented
 
@@ -46,6 +50,66 @@ var someOtherValue = namedBinding.get('sub.path');
 
 See the section on [multi-binding components](#multi-binding-components-and-default-binding) for a difference between these two.
 
+### Auto-defined services components provide
+
+#### Auto-defined shouldComponentUpdate
+
+Morearty components get correctly defined `shouldComponentUpdate` [method](http://facebook.github.io/react/docs/component-specs.html#updating-shouldcomponentupdate) that compares the component's state using straightforward JavaScript strict equals operator `===`. This gives good performance without any additional coding. See dedicated [section](#custom-shouldcomponentupdate) below if you need to override the default behavior.
+
+#### Default state publication
+
+Often, component needs to initialize its state on mount. In Morearty model, when component is mounted, its state may already contain some data. For example, you can persist application state to local storage by converting it to [transit-js](https://github.com/cognitect/transit-js) format (helpful [gist](https://gist.github.com/Tvaroh/52efbe8f4541ca537908) supporting sets and ordered maps) and restore it on start. For this to work Morearty supports four merge strategies out of the box and the custom one:
+
+* `Morearty.MERGE_STRATEGY.OVERWRITE` - overwrite existing state;
+* `Morearty.MERGE_STRATEGY.OVERWRITE_EMPTY` - overwrite if existing state is empty (undefined or null);
+* `Morearty.MERGE_STRATEGY.MERGE_PRESERVE` (default) - perform deep merge preserving existing values;
+* `Morearty.MERGE_STRATEGY.MERGE_REPLACE` - perform deep merge replacing existing values;
+* custom function accepting `currentState`, `defaultState` and returning merge result.
+
+To initialize component's state on mount declare `getDefaultState` method:
+
+```javascript
+getDefaultState: function () {
+  return Immutable.Map({
+    name: null,
+    status: '...'
+  });
+}
+```
+
+or for multi-binding component:
+
+```javascript
+getDefaultState: function () {
+  return {
+    default: Immutable.Map({
+      name: null,
+      status: '...'
+    }),
+    language: 'en'
+  };
+}
+```
+
+You can customize merge strategy by declaring `getMergeStrategy` method:
+
+```javascript
+getMergeStrategy: function () {
+  return Morearty.MERGE_STRATEGY.OVERWRITE;
+}
+```
+
+or for multi-binding component:
+
+```javascript
+getMergeStrategy: function () {
+  return {
+    default: Morearty.MERGE_STRATEGY.MERGE_PRESERVE,
+    language: Morearty.MERGE_STRATEGY.OVERWRITE
+  };
+}
+```
+
 ### Custom shouldComponentUpdate
 
 If customized `shouldComponentUpdate` is needed, declare `shouldComponentUpdateOverride` method accepting original `shouldComponentUpdate`, `nextProps`, and `nextState`, e.g.:
@@ -76,4 +140,19 @@ var binding = this.getDefaultBinding(); // no changes required
 var languageBinding = this.getBinding('language');
 var language = languageBinding.val();
 // ...
+```
+
+### Component skeleton to start with
+
+Below is a component skeleton you can copy-paste and start play with:
+
+```javascript
+var MyComponent = React.createClass({
+  displayName: 'UnnamedComponent', // TODO give name
+  mixins: [Morearty.Mixin],
+
+  render: function () {
+    return null; // TODO render something
+  }
+});
 ```
