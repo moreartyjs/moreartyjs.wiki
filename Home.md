@@ -6,3 +6,4 @@ Wiki contents:
   * [Binding](Binding)
 * How to
   * [Bootstrap the app](Bootstrapping the app)
+  * [Author components](Authoring components)
