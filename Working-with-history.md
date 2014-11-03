@@ -1,7 +1,9 @@
 * [Initializing history](#initializing-history)
 * [History module API](#history-module-api)
-  * [Checking for undo/redo information](#checking-for-undo-redo-information)
-  * [Undoing/redoing](#undoing-redoing)
+  * [Checking for undo/redo information](#checking-for-undoredo-information)
+  * [Undoing/redoing](#undoingredoing)
+  * [Clearing history](#clearing0history)
+  * [Shutting down history](#shutting-down-history)
 
 ### Initializing history
 
@@ -33,4 +35,16 @@ var hasRedo = Morearty.History.hasRedo(binding);
 Morearty.History.undo(binding);
 // or
 Morearty.History.redo(binding);
+```
+
+#### Clearing history
+
+```javascript
+Morearty.History.clear(binding);
+```
+
+#### Shutting down history
+
+```javascript
+Morearty.History.destroy(binding);
 ```
