@@ -37,7 +37,7 @@ var Bootstrap = React.createClass({
 });
 ```
 
-_React context_ feature is used in `render` method to allow each sub-component to access Morearty context.
+_[React context](https://github.com/facebook/react/blob/828efb798a94a631007efe966828fbc5b01613ea/src/core/ReactContext.js)_ feature is used in `render` method to allow each sub-component to access Morearty context.
 
 ### Write your app
 
