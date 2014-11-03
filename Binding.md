@@ -7,6 +7,8 @@
   * [Deleting and clearing data](#deleting-and-clearing-data)
   * [Merging data](#merging-data)
   * [Transactions and chaining](#transactions-and-chaining)
+* [Using sub-bindings](#using-sub-bindings)
+* [Listening for changes](#listening-for-changes)
 
 ### Big picture
 
@@ -84,3 +86,45 @@ binding.atomically().
 ```
 
 If you need to make changes silently (skipping listeners notification), pass `{ notify: false }` options object to `commit`.
+
+### Using sub-bindings
+
+Sub-bindings are created using `sub` method:
+
+```javascript
+var subBinding = binding.sub('sub.path');
+```
+
+Updates through sub-binding are visible to parent bindings and are fully synchronized:
+
+```javascript
+subBinding.set('key', 'new value');
+binding.get('sub.path.key'); // === 'new value'
+```
+
+There's not much to say about sub-bindings, they are easy and intuitive to use.
+
+### Listening for changes
+
+Bindings support attaching change listeners:
+
+```javascript
+var listenerId = binding.addListener('optional.sub.path', function (changes) {
+  // use changes.getPath/isValueChanged/getPreviousValue/etc methods
+  // see API documentation for details
+});
+```
+
+Listeners can be removed:
+
+```javascript
+binding.removeListener(listenerId);
+```
+
+or enabled/disabled/disabled during an operation:
+
+```javascript
+binding.disableListener(listenerId);
+binding.enableListener(listenerId);
+binding.withDisabledListener(listenerId, someOperationFunction);
+```
