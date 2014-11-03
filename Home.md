@@ -1,1 +1,1 @@
-Welcome to the moreartyjs wiki!
+Welcome to the Morearty.js wiki!
