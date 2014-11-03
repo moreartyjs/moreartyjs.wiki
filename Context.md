@@ -1,6 +1,9 @@
 * [Big picture](#big-picture)
 * [Context API](#context-api)
   * [Checking if state node is changed](#checking-if-state-node-is-changed)
+  * [Getting root bindings](#getting-root-bindings)
+  * [Resetting state to initial value](#resetting-state-to-initial-value)
+  * [Replacing state](#replacing-state)
 
 ### Big picture
 
@@ -22,3 +25,27 @@ if (changed) {
 ```
 
 It performs deep comparison of immutable data structures and strict equality check for primitives. You can override this behavior by supplying a custom compare function as a third argument.
+
+#### Getting root bindings
+
+Context keeps references to bindings that hold the application state and metainfo state. They can be retrieved using `getBinding` and `getMetaBinding` methods.
+
+#### Resetting state to initial value
+
+Application state (or its sub-part) can be reset to its initial value specified when Morearty context was created.
+
+```javascript
+var optionalOptions = {
+  notify: false, // notify listeners, true by default
+  resetMeta: false, // reset metadata state as well, true by default
+};
+ctx.resetState('optional.sub.path', optionalOptions);
+```
+
+#### Replacing state
+
+You may replace the whole application state. This can be used when you persist app state to some storage and restore it on start.
+
+```javascript
+ctx.replaceState(savedState, optionalMetaState);
+```
