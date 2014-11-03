@@ -28,7 +28,7 @@ It performs deep comparison of immutable data structures and strict equality che
 
 #### Getting root bindings
 
-Context keeps references to bindings that hold the application state and metainfo state. They can be retrieved using `getBinding` and `getMetaBinding` methods.
+Context keeps references to bindings that hold the application state and meta-info state. They can be retrieved using `getBinding` and `getMetaBinding` methods.
 
 #### Resetting state to initial value
 
