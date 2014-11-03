@@ -112,6 +112,8 @@ Yes, sub-bindings are cached. If you already requested sub-binding for a sub-pat
 
 ```javascript
 binding.sub('sub.path') === binding.sub('sub.path'); // === true
+// and moreover
+binding.sub('sub.path') === binding.sub('sub').sub('path'); // === true
 ```
 
 This is done for performance reasons to minimize objects garbage during render and simplify reasoning.
