@@ -1,1 +1,1 @@
-Found a spelling or grammar error on this page? Have an idea of how to improve the text? File an [issue](https://github.com/moreartyjs/moreartyjs/issues) or make a patch to help us to make Morearty.js better.
+Found a spelling or grammar error on this page? Have an idea of how to improve the text? File an [issue](https://github.com/moreartyjs/moreartyjs/issues) to help us to make **Morearty.js** better.
