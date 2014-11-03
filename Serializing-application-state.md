@@ -66,7 +66,7 @@ define(['transit', 'immutable'], function (Transit, Imm) {
 });
 ```
 
-Note that this doesn't limit you to just maps and lists but supports sets and ordered maps as well, allowing to express your intents more expressively.
+Note that this doesn't limit you to just maps and lists but supports sets and ordered maps as well, allowing to model your app state more expressively.
 
 Serialization example:
 
