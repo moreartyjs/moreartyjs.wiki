@@ -143,6 +143,14 @@ binding.enableListener(listenerId);
 binding.withDisabledListener(listenerId, someOperationFunction);
 ```
 
+Note that nested listeners are called asynchronously, i.e.:
+
+```javascript
+binding.addListener('sub.path', function () {
+  binding.set('sub.path', 'foo'); // this will make run listener asynchronously
+});
+```
+
 ### Attaching meta information
 
 Meta information can be attached to bindings (i.e. state nodes). This allows to store data you don't want to put in the main state, e.g. validation info, history, and so on. Changes in meta state are considered in render phase.
