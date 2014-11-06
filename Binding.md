@@ -10,6 +10,7 @@
 * [Using sub-bindings](#using-sub-bindings)
   * [Sub-binding are cached](#sub-bingings-are-cached)
 * [Listening for changes](#listening-for-changes)
+  * [Binding updates from listeners run async](#binding-updates-from-listeners-run-async)
 * [Attaching meta information](#attaching-meta-information)
 
 ### Big picture
@@ -143,11 +144,15 @@ binding.enableListener(listenerId);
 binding.withDisabledListener(listenerId, someOperationFunction);
 ```
 
-Note that nested binding updates run asynchronously, i.e.:
+#### Binding updates from listeners run async
+
+Note that nested binding updates (initiated from listeners) run asynchronously, i.e.:
 
 ```javascript
+binding.set('sub.path', 'foo');
 binding.addListener('sub.path', function () {
-  binding.set('sub.path', 'foo'); // binding update will run asynchronously
+  binding.set('sub.path', 'bar'); // binding update will run asynchronously, hence:
+  binding.get('sub.path');        // === 'foo'
 });
 ```
 
