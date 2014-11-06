@@ -1,4 +1,5 @@
 * [How Morearty is implemented](#how-morearty-is-implemented)
+* [Passing bindings to sub-components](#passing-bindings-to-sub-components)
 * [Components API](#components-api)
   * [Getting Morearty context](#getting-morearty-context)
   * [Getting component's binding](#getting-components-binding)
@@ -20,6 +21,20 @@ mixins: [Morearty.Mixin]
 ```
 
 in its class declaration.
+
+Morearty listens for state changes and triggers re-rendering from the top. Since components get [shouldComponentUpdate](http://facebook.github.io/react/docs/component-specs.html#updating-shouldcomponentupdate) implementation based on the state they bind to, only components whose state was altered are re-rendered.
+
+### Passing bindings to sub-components
+
+[Binding](Binding) is a central concept in Morearty. Components receive bindings to their state section using `binding` attribute by default:
+
+```javascript
+<MyComponent binding={ binding.sub('sub.path') } />
+```
+
+Attribute name can be set to a different value by passing appropriate option to `Morearty.createContext` method. See API documentation for details.
+
+See [Multi-binding components and default binding](#multi-binding-components-and-default-binding) section below if you need to pass multiple bindings.
 
 ### Components API
 
