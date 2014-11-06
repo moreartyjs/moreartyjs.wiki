@@ -143,11 +143,11 @@ binding.enableListener(listenerId);
 binding.withDisabledListener(listenerId, someOperationFunction);
 ```
 
-Note that nested listeners are called asynchronously, i.e.:
+Note that nested binding updates run asynchronously, i.e.:
 
 ```javascript
 binding.addListener('sub.path', function () {
-  binding.set('sub.path', 'foo'); // this will make run listener asynchronously
+  binding.set('sub.path', 'foo'); // binding update will run asynchronously
 });
 ```
 
