@@ -148,7 +148,7 @@ binding.enableListener(listenerId);
 binding.withDisabledListener(listenerId, someOperationFunction);
 ```
 
-For easier component lifecycle bound listeners creation see [Listening for state changes](Authoring components#listening-for-changes).
+For easier component lifecycle bound listeners creation see [Listening for state changes](Authoring components#listening-for-state-changes).
 
 ### Attaching meta information
 
