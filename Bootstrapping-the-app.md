@@ -8,13 +8,7 @@
 First of all, create Morearty context:
 
 ```javascript
-var ctx = Morearty.createContext(
-  { /* initial state */ },
-  { /* empty meta state */ },
-  { /* configuration */
-    requestAnimationFrameEnabled: true
-  }
-);
+var ctx = Morearty.createContext({ /* initial state */ });
 ```
 
 ### Create bootstrap component
