@@ -76,7 +76,13 @@ componentDidMount: function () {
 }
 ```
 
-The advantage of this approach in comparison with [manual](Binding#listening-for-changes) listener registration is that you don't need to keep listener id and remove the listener in `componentWillUnmount` - Morearty will do all this for you.
+The advantage of this approach in comparison with [manual](Binding#listening-for-changes) listener registration is that you don't need to keep listener id and remove the listener in `componentWillUnmount` - Morearty will do all this for you. To enable listener auto-removal on unmount, add
+
+```javascript
+shouldRemoveListeners: function () { return true; },
+```
+
+to you component class specification.
 
 ### Auto-defined services components provide
 
