@@ -3,6 +3,7 @@
 * [Components API](#components-api)
   * [Getting Morearty context](#getting-morearty-context)
   * [Getting component's binding](#getting-components-binding)
+  * [Listening for state changes](#listening-for-state-changes)
 * [Auto-defined services components provide](#auto-defined-services-components-provide)
   * [Auto-defined shouldComponentUpdate](#auto-defined-shouldcomponentupdate)
   * [Default state publication](#default-state-publication)
@@ -64,6 +65,18 @@ var someOtherValue = namedBinding.get('sub.path');
 ```
 
 See the section on [multi-binding components](#multi-binding-components-and-default-binding) for a difference between these two.
+
+#### Listening for state changes
+
+Components can leverage lifecycle bound changes notification using `addBindingListener` method:
+
+```javascript
+componentDidMount: function () {
+  this.addBindingListener(this.getDefaultBinding(), 'optional.sub.path', function (changes) { /* ... */ });
+}
+```
+
+The advantage of this approach in comparison with [manual](Binding#listening-for-changes) listener registration is that you don't need to keep listener id and remove the listener in `componentWillUnmount` - Morearty will do all this for you.
 
 ### Auto-defined services components provide
 
