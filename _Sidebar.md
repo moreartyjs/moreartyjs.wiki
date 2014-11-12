@@ -3,8 +3,8 @@
   * [Binding](Binding)
   * [Context](Context)
   * [Asynchronous rendering](Asynchronous rendering)
+  * [Authoring components](Authoring components)
 * How to
   * [Bootstrap the app](Bootstrapping the app)
-  * [Author components](Authoring components)
   * [Serialize application state](Serializing application state)
   * [Use history module](Working with history)
