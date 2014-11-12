@@ -8,5 +8,4 @@ Welcome to the **Morearty.js** wiki!
   * [Bootstrap the app](Bootstrapping the app)
   * [Author components](Authoring components)
   * [Serialize application state](Serializing application state)
-  * [Enable requestAnimationFrame rendering](Enabling requestAnimationFrame rendering)
   * [Use history module](Working with history)
