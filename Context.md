@@ -7,7 +7,7 @@
 
 ### Big picture
 
-Context encapsulates Morearty.js rendering state by keeping references to previous application state (and metadata state) and next ones. Both are immutable data structures. This allows to determine if a component's state it's bound to is changed. If so, component is re-rendered, if no - the whole components sub-tree is skipped.
+Context encapsulates Morearty.js rendering state by keeping references to previous application state (and metadata state) and current. Both are immutable data structures. This allows to determine if a component's state it's bound to is changed using straightforward equality check. If so, component is re-rendered, if no - the whole components sub-tree is skipped.
 
 ### Context API
 
