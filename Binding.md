@@ -148,6 +148,8 @@ binding.enableListener(listenerId);
 binding.withDisabledListener(listenerId, someOperationFunction);
 ```
 
+For easier component lifecycle bound listeners creation see [Listening for state changes](Authoring components#listening-for-changes).
+
 ### Attaching meta information
 
 Meta information can be attached to bindings (i.e. state nodes). This allows to store data you don't want to put in the main state, e.g. validation info, history, and so on. Changes in meta state are considered in render phase.
