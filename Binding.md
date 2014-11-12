@@ -168,4 +168,4 @@ binding.atomically().
   commit();
 ```
 
-The area of possibilities meta-bindings provide is still open, expect Morearty to deeper leverage it in the future. Currently, meta-bindings are used to store history in history module.
+The area of possibilities meta-bindings provide is still open, expect Morearty to deeper leverage them in the future. Currently, meta-bindings are used to store history in history module and will very likely be used for validation.
