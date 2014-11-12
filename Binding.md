@@ -7,10 +7,10 @@
   * [Deleting and clearing data](#deleting-and-clearing-data)
   * [Merging data](#merging-data)
   * [Transactions and chaining](#transactions-and-chaining)
+    * [Implicit transactions](#implicit-transactions)
 * [Using sub-bindings](#using-sub-bindings)
   * [Sub-binding are cached](#sub-bingings-are-cached)
 * [Listening for changes](#listening-for-changes)
-  * [Binding updates from listeners run async](#binding-updates-from-listeners-run-async)
 * [Attaching meta information](#attaching-meta-information)
 
 ### Big picture
@@ -90,6 +90,10 @@ binding.atomically().
 
 If you need to make changes silently (skipping listeners notification), pass `{ notify: false }` options object to `commit`.
 
+##### Implicit transactions
+
+Since version 0.7 Morearty renders asynchronously, i.e. it queues binding updates and renders them in one pass. This provides an implicit transaction and frees from the need to use the above API. Still, it's a good idea to use explicit transactions where appropriate to indicate that a set of changes should be applied atomically.
+
 ### Using sub-bindings
 
 Sub-bindings are created using `sub` method:
@@ -142,18 +146,6 @@ or enabled/disabled/disabled during an operation:
 binding.disableListener(listenerId);
 binding.enableListener(listenerId);
 binding.withDisabledListener(listenerId, someOperationFunction);
-```
-
-#### Binding updates from listeners run async
-
-Note that nested binding updates (initiated from listeners) run asynchronously, i.e.:
-
-```javascript
-binding.set('sub.path', 'foo');
-binding.addListener('sub.path', function () {
-  binding.set('sub.path', 'bar'); // binding update will run asynchronously, hence:
-  binding.get('sub.path');        // === 'foo'
-});
 ```
 
 ### Attaching meta information
