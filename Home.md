@@ -4,7 +4,6 @@ Welcome to the **Morearty.js** wiki!
   * [Binding](Binding)
   * [Context](Context)
   * [Asynchronous rendering](Asynchronous rendering)
-
 * How to
   * [Bootstrap the app](Bootstrapping the app)
   * [Serialize application state](Serializing application state)
