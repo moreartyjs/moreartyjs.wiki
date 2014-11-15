@@ -35,7 +35,7 @@ Bindings are designed to work with Immutable.js. So, every time you get data fro
 
 ### Working with bindings
 
-Many binding methods accept `subpath` parameter. It may be specified as a string with `.` separators or as an array of strings and numbers (the latter - to access nested lists elements by index), e.g. `'path.to.nested.location'` or `['path', 'to', 'nested', 'location']`. In the examples below single string syntax will be used for better readability.
+Many binding methods accept `subpath` parameter. It may be specified as a string with `.` separators or as an array of strings and numbers, e.g. `'path.to.nested.location.1'` or `['path', 'to', 'nested', 'location', 1]` or even `['path', 'to', 'nested', 'location', '1']` due to Immutable's string indexes auto-coercion. In the examples below single string syntax will be used for better readability.
 
 Bindings define a set of operations on data.
 
