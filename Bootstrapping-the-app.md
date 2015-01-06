@@ -8,7 +8,7 @@
 First of all, create Morearty context:
 
 ```javascript
-var ctx = Morearty.createContext({ /* initial state */ });
+var ctx = Morearty.createContext({ /* initial state */ }, { /* initial meta state */ });
 ```
 
 ### Write your app
