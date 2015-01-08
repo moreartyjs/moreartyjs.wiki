@@ -12,6 +12,7 @@
   * [Sub-binding are cached](#sub-bingings-are-cached)
 * [Listening for changes](#listening-for-changes)
 * [Attaching meta information](#attaching-meta-information)
+  * [Meta state format](#meta-state-format)
 
 ### Big picture
 
@@ -171,3 +172,24 @@ binding.atomically().
 ```
 
 The area of possibilities meta-bindings provide is still open, expect Morearty to deeper leverage them in the future. Currently, meta-bindings are used to store history in history module and will very likely be used for validation.
+
+#### Meta state format
+
+Meta binding uses custom format to prevent values interfering between different state nodes:
+
+```javascript
+{
+  __meta__: <root meta>,
+  foo: {
+    __meta__: <foo meta>,
+    bar: {
+      __meta__: <bar meta>
+    }
+  },
+  baz: {
+    __meta__: <baz meta>
+  }
+}
+```
+
+So, meta state for path `x` resides at path `x.__meta__`.
