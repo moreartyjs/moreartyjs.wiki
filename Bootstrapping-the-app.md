@@ -8,8 +8,10 @@
 First of all, create Morearty context:
 
 ```javascript
-var ctx = Morearty.createContext({ /* initial state */ }, { /* initial meta state */ });
+var ctx = Morearty.createContext();
 ```
+
+Initial state and options can be passed when creating context. See API [documentation](https://rawgit.com/moreartyjs/moreartyjs/master/doc/Morearty.html#createContext) for details.
 
 ### Write your app
 
