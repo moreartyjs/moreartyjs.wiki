@@ -4,6 +4,7 @@
   * [Getting root bindings](#getting-root-bindings)
   * [Resetting state to initial value](#resetting-state-to-initial-value)
   * [Replacing state](#replacing-state)
+  * [Sharing context between multiple root components](#sharing-context-between-multiple-root-components)
 
 ### Big picture
 
@@ -48,4 +49,15 @@ You may replace the whole application state. This can be used when you persist a
 
 ```javascript
 ctx.replaceState(savedState, optionalMetaState);
+```
+
+#### Sharing context between multiple root components
+
+Context can be shared between multiple root components each having its own React render routine. To achieve this call `copy` on the context before bootstrapping:
+
+```javascript
+var Bootstrap1 = Ctx.bootstrap(Foo);
+var Bootstrap2 = Ctx.copy().bootstrap(Bar);
+// ...
+var BootstrapN = Ctx.copy().bootstrap(Baz);
 ```
