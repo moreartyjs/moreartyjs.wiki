@@ -173,6 +173,8 @@ binding.atomically().
 
 The area of possibilities meta-bindings provide is still open, expect Morearty to deeper leverage them in the future. Currently, meta-bindings are used to store history in history module and will very likely be used for validation.
 
+Notice that meta state is not synchronized automatically, e.g. when you delete a state node, its meta value doesn't change. So, you will get same meta value on state node re-creation. This is for simplicity and performance reasons. All synchronization should be done by the user, if required.
+
 #### Meta state format
 
 Meta binding uses custom format to prevent values interfering between different state nodes:
