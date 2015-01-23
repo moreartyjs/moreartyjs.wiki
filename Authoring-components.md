@@ -64,7 +64,7 @@ Alternatively, use component's `observeBinding` method which will register bingi
 ```javascript
 {
   render: function () {
-    observeBinding(SharedBindings.prefsBinding);
+    this.observeBinding(SharedBindings.prefsBinding);
     var prefs = SharedBindings.prefsBinding.get();
     // ...
   }
@@ -76,7 +76,7 @@ Or in functional style:
 ```javascript
 {
   render: function () {
-    return observeBinding(SharedBindings.prefsBinding, function (prefs) {
+    return this.observeBinding(SharedBindings.prefsBinding, function (prefs) {
       // ...
     });
   }
