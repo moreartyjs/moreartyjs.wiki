@@ -83,7 +83,7 @@ Or in functional style:
 }
 ```
 
-This approach feel more natural and is easier to work with in many scenarios.
+This approach feels more natural and is easier to work with in many scenarios.
 
 ### Components API
 
