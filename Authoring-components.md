@@ -29,7 +29,7 @@ Morearty listens for state changes and triggers re-rendering from the top. Since
 
 ### Passing bindings to sub-components
 
-[Binding](Binding) is a central concept in Morearty. As of Morearty 0.7.8 there are several ways to pass bindings to sub-components and make them eligible for auto-generated `shouldComponentUpdate`.
+[Binding](Binding) is a central concept in Morearty. As of Morearty 0.7.8 there are several ways to pass bindings to sub-components and make them eligible for auto-generated `shouldComponentUpdate`. Both approaches can be freely combined.
 
 #### Using an attribute
 
