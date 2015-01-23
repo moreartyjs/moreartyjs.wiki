@@ -45,7 +45,7 @@ See [Multi-binding components and default binding](#multi-binding-components-and
 
 #### Using observed bindings
 
-Morearty 0.7.8 introduced a new less intrusive way of passing bindings around inspired by Om's [reference cursors](https://github.com/swannodette/om/wiki/Advanced-Tutorial#reference-cursors). It's less strict and is simpler for refactoring and experiments.
+Morearty 0.7.8 introduced new less intrusive way of passing bindings around inspired by Om's [reference cursors](https://github.com/swannodette/om/wiki/Advanced-Tutorial#reference-cursors). It's less strict and is simpler for refactoring and experiments.
 
 In a nutshell, instead of relying on binding attribute, just store your bindings in a shared module, and add any required bindings to components' `observedBindings` array field:
 
