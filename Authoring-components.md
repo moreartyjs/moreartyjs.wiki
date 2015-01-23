@@ -1,5 +1,7 @@
 * [How Morearty is implemented](#how-morearty-is-implemented)
 * [Passing bindings to sub-components](#passing-bindings-to-sub-components)
+ * [Using an attribute](#using-an-attribute)
+ * [Using observed bindings](#using-observed-bindings)
 * [Components API](#components-api)
   * [Getting Morearty context](#getting-morearty-context)
   * [Getting component's binding](#getting-components-binding)
@@ -27,7 +29,11 @@ Morearty listens for state changes and triggers re-rendering from the top. Since
 
 ### Passing bindings to sub-components
 
-[Binding](Binding) is a central concept in Morearty. Components receive bindings to their state section using `binding` attribute by default:
+[Binding](Binding) is a central concept in Morearty. As of Morearty 0.7.8 there are several ways to pass bindings to sub-components and make them eligible for auto-generated `shouldComponentUpdate`.
+
+#### Using an attribute
+
+Components can receive bindings to their state section using `binding` attribute:
 
 ```javascript
 <MyComponent binding={ binding.sub('sub.path') } />
@@ -36,6 +42,48 @@ Morearty listens for state changes and triggers re-rendering from the top. Since
 Attribute name can be set to a different value by passing appropriate option to `Morearty.createContext` method. See API documentation for details.
 
 See [Multi-binding components and default binding](#multi-binding-components-and-default-binding) section below if you need to pass multiple bindings.
+
+#### Using observed bindings
+
+Morearty 0.7.8 introduced a new less intrusive way of passing bindings around inspired by Om's [reference cursors](https://github.com/swannodette/om/wiki/Advanced-Tutorial#reference-cursors). It's less strict and is simpler for refactoring and experiments.
+
+In a nutshell, instead of relying on binding attribute, just store your bindings in a shared module, and add any required bindings to components' `observedBindings` array field:
+
+```javascript
+{
+  observedBindings: [SharedBindings.prefsBinding],
+  render: function () {
+    var prefs = SharedBindings.prefsBinding.get();
+    // ...
+  }
+}
+```
+
+Alternatively, use component's `observeBinding` method which will register binging as observed for you:
+
+```javascript
+{
+  render: function () {
+    observeBinding(SharedBindings.prefsBinding);
+    var prefs = SharedBindings.prefsBinding.get();
+    // ...
+  }
+}
+```
+
+Or in functional style:
+
+```javascript
+{
+  render: function () {
+    return observeBinding(SharedBindings.prefsBinding, function (prefs) {
+      // ...
+    });
+  }
+}
+```
+
+This approach feel more natural and is easier to work with in many scenarios.
 
 ### Components API
 
