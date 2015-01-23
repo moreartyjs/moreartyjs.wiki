@@ -224,6 +224,8 @@ var language = languageBinding.val();
 // ...
 ```
 
+As an alternative, consider using [observed bindings](#using-observed-bindings) introduced in 0.7.8.
+
 ### Component skeleton to start with
 
 Below is a component skeleton you can copy-paste and start play with:
