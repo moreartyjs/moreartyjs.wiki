@@ -59,7 +59,7 @@ In a nutshell, instead of relying on binding attribute, just store your bindings
 }
 ```
 
-Alternatively, use component's `observeBinding` method which will register binging as observed for you:
+Alternatively, use component's `observeBinding` method which will register binding as observed for you:
 
 ```javascript
 {
