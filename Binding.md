@@ -63,7 +63,7 @@ binding.update('optional.sub.path', function (immutableValue) {
 #### Deleting and clearing data
 
 ```javascript
-binding.delete('optional.sub.path');
+binding.remove('optional.sub.path');
 // or
 binding.clear('optional.sub.path');
 ```
