@@ -142,10 +142,10 @@ Morearty components get correctly defined `shouldComponentUpdate` [method](http:
 
 Often, component needs to initialize its state on mount. In Morearty model, when component is mounted, its state may already contain some data. For example, you can persist application state to local storage by converting it to [transit-js](https://github.com/cognitect/transit-js) format and restore it on start (see [this](Serializing application state) section for examples). For this to work Morearty supports four merge strategies out of the box and the custom one:
 
-* `Morearty.MERGE_STRATEGY.OVERWRITE` - overwrite existing state;
-* `Morearty.MERGE_STRATEGY.OVERWRITE_EMPTY` - overwrite if existing state is empty (undefined or null);
-* `Morearty.MERGE_STRATEGY.MERGE_PRESERVE` (default) - perform deep merge preserving existing values;
-* `Morearty.MERGE_STRATEGY.MERGE_REPLACE` - perform deep merge replacing existing values;
+* `Morearty.MergeStrategy.OVERWRITE` - overwrite existing state;
+* `Morearty.MergeStrategy.OVERWRITE_EMPTY` - overwrite if existing state is empty (undefined or null);
+* `Morearty.MergeStrategy.MERGE_PRESERVE` (default) - perform deep merge preserving existing values;
+* `Morearty.MergeStrategy.MERGE_REPLACE` - perform deep merge replacing existing values;
 * custom function accepting `currentState`, `defaultState` and returning merge result.
 
 To initialize component's state on mount declare `getDefaultState` method:
@@ -177,7 +177,7 @@ You can customize merge strategy by declaring `getMergeStrategy` method:
 
 ```javascript
 getMergeStrategy: function () {
-  return Morearty.MERGE_STRATEGY.OVERWRITE;
+  return Morearty.MergeStrategy.OVERWRITE;
 }
 ```
 
@@ -186,8 +186,8 @@ or for multi-binding component:
 ```javascript
 getMergeStrategy: function () {
   return {
-    default: Morearty.MERGE_STRATEGY.MERGE_PRESERVE,
-    language: Morearty.MERGE_STRATEGY.OVERWRITE
+    default: Morearty.MergeStrategy.MERGE_PRESERVE,
+    language: Morearty.MergeStrategy.OVERWRITE
   };
 }
 ```
