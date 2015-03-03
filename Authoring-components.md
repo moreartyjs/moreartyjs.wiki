@@ -86,9 +86,9 @@ Or in functional style:
 
 #### Observed bindings limitations
 
-This approach feels more natural and is easier to work with in many scenarios but it has one major limitation: any observed binding in a component should also be 'observed' in any sense in all components above it. Otherwise parent's component `shouldComponentUpdate` may return `false` and the rendering process will stop.
+This approach feels more natural and is easier to work with in many scenarios but it has one major limitation: any observed binding in a component should also be 'observed' in any sense in all components above it. Otherwise parent's component `shouldComponentUpdate` may return `false`, and the rendering process will stop.
 
-So, the **general rule** is: if some component observes path `/a/b/c` then all its ancestors should also be bound (using any method of passing bindings to sub-components) to that path or path above it (`/a/b`, `/a`, or `/`).
+So, the **general rule** is: if some component observes path `/a/b/c` then all its ancestors should also be bound (using any method of passing bindings to sub-components) to that path or path above it (`/a/b/c`, `/a/b`, `/a`, or `/`).
 
 ### Components API
 
