@@ -10,6 +10,7 @@
 * [Auto-defined services components provide](#auto-defined-services-components-provide)
   * [Auto-defined shouldComponentUpdate](#auto-defined-shouldcomponentupdate)
   * [Default state publication](#default-state-publication)
+    * [Default meta-state publication](#default-meta-state-publication)
 * [Custom shouldComponentUpdate](#custom-shouldcomponentupdate)
 * [Multi-binding components and default binding](#multi-binding-components-and-default-binding)
 * [Component skeleton to start with](#component-skeleton-to-start-with)
@@ -196,6 +197,10 @@ getMergeStrategy: function () {
   };
 }
 ```
+
+#### Default meta-state publication
+
+In the same manner default meta state publication is supported since 0.7.12. The only difference is method name: `getDefaultMetaState` instead of `getDefaultState`. Both methods share common merge strategy defined using `getMergeStrategy`.
 
 ### Custom shouldComponentUpdate
 
