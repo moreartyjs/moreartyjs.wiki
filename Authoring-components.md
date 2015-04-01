@@ -12,6 +12,7 @@
   * [Default state publication](#default-state-publication)
     * [Default meta-state publication](#default-meta-state-publication)
 * [Custom shouldComponentUpdate](#custom-shouldcomponentupdate)
+  * [Using observed props](#using-observed-props)
 * [Multi-binding components and default binding](#multi-binding-components-and-default-binding)
 * [Component skeleton to start with](#component-skeleton-to-start-with)
 
@@ -31,7 +32,7 @@ Morearty listens for state changes and triggers re-rendering from the top. Since
 
 ### Passing bindings to sub-components
 
-[Binding](Binding) is a central concept in Morearty. As of Morearty 0.7.8 there are several ways to pass bindings to sub-components and make them eligible for auto-generated `shouldComponentUpdate`. Both approaches can be freely combined.
+[Binding](Binding) is a central concept in Morearty. As of Morearty *0.7.8* there are several ways to pass bindings to sub-components and make them eligible for auto-generated `shouldComponentUpdate`. Both approaches can be freely combined.
 
 #### Using an attribute
 
@@ -47,7 +48,7 @@ See [Multi-binding components and default binding](#multi-binding-components-and
 
 #### Using observed bindings
 
-Morearty 0.7.8 introduced new less intrusive way of passing bindings around inspired by Om's [reference cursors](https://github.com/swannodette/om/wiki/Advanced-Tutorial#reference-cursors). It's less strict and is simpler for refactoring and experiments.
+Morearty *0.7.8* introduced new less intrusive way of passing bindings around inspired by Om's [reference cursors](https://github.com/swannodette/om/wiki/Advanced-Tutorial#reference-cursors). It's less strict and is simpler for refactoring and experiments.
 
 In a nutshell, instead of relying on binding attribute, just store your bindings in a shared module and add any required bindings to component's `observedBindings` array field:
 
@@ -200,7 +201,7 @@ getMergeStrategy: function () {
 
 #### Default meta-state publication
 
-In the same manner default meta state publication is supported since 0.7.12. The only difference is method name: `getDefaultMetaState` instead of `getDefaultState`. Both methods share common merge strategy defined using `getMergeStrategy`.
+In the same manner default meta state publication is supported since *0.7.12*. The only difference is method name: `getDefaultMetaState` instead of `getDefaultState`. Both methods share common merge strategy defined using `getMergeStrategy`.
 
 ### Custom shouldComponentUpdate
 
@@ -212,6 +213,16 @@ shouldComponentUpdateOverride: function (shouldComponentUpdate, nextProps) {
     (this.props && nextProps && this.props.language !== nextProps.language);
 }
 ```
+
+#### Using observed props
+
+In the preceding example declaring custom `shouldComponentUpdateOverride` method can be avoided by using observed props added in *0.7.13*:
+
+```javascript
+observedProps: ['language']
+```
+
+Observed props make auto-generated `shouldComponentUpdate` method to check additional properties for changes.
 
 ### Multi-binding components and default binding
 
@@ -234,7 +245,7 @@ var language = languageBinding.val();
 // ...
 ```
 
-As an alternative, consider using [observed bindings](#using-observed-bindings) introduced in 0.7.8.
+As an alternative, consider using [observed bindings](#using-observed-bindings) introduced in *0.7.8*.
 
 ### Component skeleton to start with
 
