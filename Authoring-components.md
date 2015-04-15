@@ -2,7 +2,6 @@
 * [Passing bindings to sub-components](#passing-bindings-to-sub-components)
  * [Using an attribute](#using-an-attribute)
  * [Using observed bindings](#using-observed-bindings)
-   * [Observed bindings limitations](#observed-bindings-limitations)
 * [Components API](#components-api)
   * [Getting Morearty context](#getting-morearty-context)
   * [Getting component's binding](#getting-components-binding)
@@ -86,11 +85,7 @@ Or in functional style:
 }
 ```
 
-#### Observed bindings limitations
-
-This approach feels more natural and is easier to work with in many scenarios but it has one major limitation: any observed binding in a component should also be 'observed' in any sense in all components above it. Otherwise parent's component `shouldComponentUpdate` may return `false`, and the rendering process will stop.
-
-So, the **general rule** is: if some component observes path `/a/b/c` then all its ancestors should also be bound (using any method of passing bindings to sub-components) to that path or path above it (`/a/b/c`, `/a/b`, `/a`, or `/`).
+This approach feels more natural and is easier to work with in many scenarios.
 
 ### Components API
 
