@@ -94,7 +94,7 @@ If you need to make changes silently (skipping listeners notification), pass `{ 
 
 ##### Cancelling transactions
 
-Transactions can be cancelled.
+Explicit transactions can be cancelled.
 
 If uncommitted transaction is cancelled, further commit will have no effect.
 
@@ -105,7 +105,7 @@ tx.commit(); // no effect
 tx.isCancelled(); // true
 ```
 
-For committed transactions affected paths will be reverted to original values, overwriting any changes made after transaction has been committed.
+For committed transactions affected paths will be reverted to original values, **overwriting any changes made after transaction has been committed**.
 
 ```javascript
 binding.set('key', 'initial value');
