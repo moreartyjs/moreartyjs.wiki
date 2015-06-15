@@ -7,6 +7,7 @@
   * [Deleting and clearing data](#deleting-and-clearing-data)
   * [Merging data](#merging-data)
   * [Transactions and chaining](#transactions-and-chaining)
+    * [Cancelling transactions](#cancelling-transactions)
     * [Implicit transactions](#implicit-transactions)
 * [Using sub-bindings](#using-sub-bindings)
   * [Sub-binding are cached](#sub-bingings-are-cached)
@@ -90,6 +91,30 @@ binding.atomically().
 ```
 
 If you need to make changes silently (skipping listeners notification), pass `{ notify: false }` options object to `commit`.
+
+##### Cancelling transactions
+
+Transactions can be cancelled.
+
+If uncommitted transaction is cancelled, further commit will have no effect.
+
+```javascript
+var tx = binding.atomically().set('key', 'new value');
+tx.cancel();
+tx.commit(); // no effect
+tx.isCancelled(); // true
+```
+
+For committed transactions affected paths will be reverted to original values, overwriting any changes made after transaction has been committed.
+
+```javascript
+binding.set('key', 'initial value');
+var tx = binding.atomically().set('key', 'new value').commit();
+binding.get('key'); // 'new value'
+tx.cancel();
+tx.isCancelled(); // true
+binding.get('key'); // 'initial value'
+```
 
 ##### Implicit transactions
 
