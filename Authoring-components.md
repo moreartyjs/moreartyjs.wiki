@@ -11,7 +11,6 @@
   * [Default state publication](#default-state-publication)
     * [Default meta-state publication](#default-meta-state-publication)
 * [Custom shouldComponentUpdate](#custom-shouldcomponentupdate)
-  * [Using observed props](#using-observed-props)
 * [Multi-binding components and default binding](#multi-binding-components-and-default-binding)
 * [Component skeleton to start with](#component-skeleton-to-start-with)
 
@@ -202,16 +201,6 @@ shouldComponentUpdateOverride: function (shouldComponentUpdate, nextProps) {
     (this.props && nextProps && this.props.language !== nextProps.language);
 }
 ```
-
-#### Using observed props
-
-In the preceding example declaring custom `shouldComponentUpdateOverride` method can be avoided by using observed props added in *0.7.13*:
-
-```javascript
-observedProps: ['language']
-```
-
-Observed props make auto-generated `shouldComponentUpdate` method to check additional properties for changes.
 
 ### Multi-binding components and default binding
 
